@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkmash – Confidentialité</title>
+<style>
+/* VOICE: document officiel mais lisible, ton simple
+   IDEA: une notice glissée dans la boîte du jeu
+   PICTURE: bandeau titre aux couleurs Checkmash, puis texte calme
+   COLOUR and TYPE: rouge et jaune Checkmash pour le titre seulement, texte noir sur blanc ; police système
+   LAYOUT: une colonne de 720px, sélecteur de langue en haut, sommaire court */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181f);--ink:light-dark(#1d2330,#eef0f5);--muted:light-dark(#5b6170,#a9afbd);--line:light-dark(#e6e2d8,#2c3140);--red:#d6302b;--gold:#e0a300;--soft:light-dark(#fff6df,#22252f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--soft);border-bottom:1px solid var(--line);padding:28px max(5vw,16px) 22px}
+.wrap{max-width:720px;margin:0 auto}
+.brand{font:900 clamp(32px,7vw,44px)/1.05 system-ui,sans-serif;letter-spacing:-.5px;margin:0}
+.brand .c{color:var(--red)}.brand .k{color:var(--gold)}
+h1{font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:6px 0 4px;text-wrap:balance}
+.date{color:var(--muted);font-size:14px;margin:0}
+.langs{display:flex;gap:8px;margin-top:16px}
+.langs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.langs a[aria-current=true]{border-color:var(--red);color:var(--red)}
+.langs a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding:8px max(5vw,16px) 48px}
+h2{font-size:19px;line-height:1.3;margin:30px 0 6px}
+p,li{max-width:68ch}ul{padding-left:1.2em}li{margin:4px 0}
+.sum{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:22px}
+.sum p{margin:0}
+a{color:var(--red)}a:hover{text-decoration-thickness:2px}
+code{font-size:.92em;overflow-wrap:anywhere}
+[data-l]{display:none}body.fr [data-l=fr],body.en [data-l=en]{display:block}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding:18px max(5vw,16px) 32px}
+</style>
+</head>
+<body class="fr">
+<header><div class="wrap">
+  <p class="brand"><a href="./" style="text-decoration:none"><span class="c">Check</span><span class="k">mash</span></a></p>
+  <div data-l="fr"><h1>Politique de confidentialité</h1><p class="date">En vigueur depuis le 3 décembre 2026</p></div>
+  <div data-l="en"><h1>Privacy Policy</h1><p class="date">Effective December 3, 2026</p></div>
+  <nav class="langs" aria-label="Langue / Language"><a href="#fr" id="lfr" aria-current="true">Français</a><a href="#en" id="len">English</a></nav>
+</div></header>
+
+<main><div class="wrap">
+<section data-l="fr" lang="fr">
+  <div class="sum"><p><strong>En bref :</strong> Checkmash ne te demande aucun compte et nous ne recevons aucune donnée personnelle sur toi. Le jeu est financé par la publicité de Google AdMob : c'est Google qui peut collecter certaines données pour afficher les pubs, avec ton accord quand la loi l'exige.</p></div>
+
+  <h2>1. Qui sommes-nous ?</h2>
+  <p>Checkmash est un jeu d'échecs pour Android édité par <strong>Checkmash Games</strong>, développeur indépendant établi en Belgique. Pour toute question sur cette politique ou sur tes données, écris-nous à <a href="mailto:guybrushthreepwoodsan@gmail.com">guybrushthreepwoodsan@gmail.com</a>.</p>
+
+  <h2>2. Les données que nous collectons</h2>
+  <p>Aucune. Le jeu ne demande ni nom, ni adresse e-mail, ni compte, et il n'envoie aucune information à nos propres serveurs : nous n'en avons pas.</p>
+  <p>Pour fonctionner, le jeu enregistre seulement quelques réglages <strong>sur ton téléphone</strong> : la langue choisie, le son activé ou non, l'armée choisie et la date de déblocage d'une armée. Ces réglages ne quittent jamais ton appareil et disparaissent si tu désinstalles le jeu ou effaces ses données.</p>
+
+  <h2>3. La publicité (Google AdMob)</h2>
+  <p>Le jeu est gratuit et affiche des publicités fournies par Google AdMob : des vidéos que tu choisis de regarder contre une récompense (un conseil, l'annulation d'un coup, une armée), et parfois une publicité entre deux parties.</p>
+  <p>Pour cela, Google peut collecter et traiter, directement depuis ton appareil :</p>
+  <ul>
+    <li>l'identifiant publicitaire Android de ton appareil ;</li>
+    <li>ton adresse IP et la position approximative qui en découle (pays, ville) ;</li>
+    <li>des informations techniques : modèle du téléphone, version d'Android, langue ;</li>
+    <li>tes interactions avec les publicités (affichages, clics) et des données de diagnostic.</li>
+  </ul>
+  <p>Ces données servent à afficher les publicités, à mesurer leurs performances, à lutter contre la fraude et, si tu l'acceptes, à te montrer des publicités personnalisées. Google les traite selon ses propres règles, décrites ici : <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les données des applications partenaires</a> et <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>.</p>
+
+  <h2>4. Ton consentement</h2>
+  <p>Si tu te trouves dans l'Espace économique européen, au Royaume-Uni ou en Suisse, une fenêtre de consentement de Google s'affiche au premier lancement. Tu peux y accepter ou refuser l'utilisation de tes données pour la publicité personnalisée. Si tu refuses, le jeu fonctionne normalement et affiche des publicités non personnalisées.</p>
+  <p>Tu peux changer d'avis à tout moment avec le bouton <strong>« Confidentialité »</strong> sous le plateau de jeu. Tu peux aussi réinitialiser ou supprimer ton identifiant publicitaire dans les réglages Android : <em>Paramètres › Google › Annonces</em> (le chemin exact peut varier selon le téléphone).</p>
+
+  <h2>5. Enfants</h2>
+  <p>Checkmash ne s'adresse pas aux enfants de moins de 13 ans, et nous ne collectons sciemment aucune donnée les concernant. Si tu penses qu'un enfant nous a transmis des informations, écris-nous et nous ferons le nécessaire.</p>
+
+  <h2>6. Tes droits</h2>
+  <p>Selon le Règlement général sur la protection des données (RGPD), tu peux demander l'accès à tes données, leur correction ou leur suppression, et t'opposer à leur traitement. Comme nous ne conservons aucune donnée sur toi, les demandes concernant les données publicitaires sont traitées par Google ; nous t'aiderons volontiers si tu nous écris. Tu peux aussi déposer une plainte auprès de l'<a href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</a> (Belgique) ou de l'autorité de ton pays.</p>
+
+  <h2>7. Modifications</h2>
+  <p>Si cette politique change, par exemple si nous ajoutons des achats dans le jeu, nous mettrons cette page à jour et modifierons la date en haut.</p>
+
+  <h2>8. Contact</h2>
+  <p>Checkmash Games – <a href="mailto:guybrushthreepwoodsan@gmail.com">guybrushthreepwoodsan@gmail.com</a></p>
+</section>
+
+<section data-l="en" lang="en">
+  <div class="sum"><p><strong>In short:</strong> Checkmash doesn't ask you for an account, and we don't receive any personal data about you. The game is funded by ads from Google AdMob: Google may collect some data to show those ads, with your consent where the law requires it.</p></div>
+
+  <h2>1. Who we are</h2>
+  <p>Checkmash is a chess game for Android published by <strong>Checkmash Games</strong>, an independent developer based in Belgium. For any question about this policy or your data, write to us at <a href="mailto:guybrushthreepwoodsan@gmail.com">guybrushthreepwoodsan@gmail.com</a>.</p>
+
+  <h2>2. Data we collect</h2>
+  <p>None. The game doesn't ask for your name, email address or an account, and it sends no information to servers of ours: we don't have any.</p>
+  <p>To work, the game only saves a few settings <strong>on your phone</strong>: your language, whether sound is on, the army you picked and the date an army was unlocked. These settings never leave your device and are deleted if you uninstall the game or clear its data.</p>
+
+  <h2>3. Advertising (Google AdMob)</h2>
+  <p>The game is free and shows ads provided by Google AdMob: videos you choose to watch in exchange for a reward (a hint, taking back a move, an army), and sometimes an ad between two games.</p>
+  <p>To do this, Google may collect and process, directly from your device:</p>
+  <ul>
+    <li>your device's Android advertising ID;</li>
+    <li>your IP address and the approximate location derived from it (country, city);</li>
+    <li>technical information: phone model, Android version, language;</li>
+    <li>your interactions with ads (views, clicks) and diagnostic data.</li>
+  </ul>
+  <p>This data is used to show ads, measure how they perform, prevent fraud and, if you agree, show you personalized ads. Google processes it under its own policies: <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner apps</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+  <h2>4. Your consent</h2>
+  <p>If you are in the European Economic Area, the United Kingdom or Switzerland, a Google consent window appears the first time you open the game. There you can accept or refuse the use of your data for personalized advertising. If you refuse, the game works normally and shows non-personalized ads.</p>
+  <p>You can change your choice at any time with the <strong>“Privacy”</strong> button below the game board. You can also reset or delete your advertising ID in your Android settings: <em>Settings › Google › Ads</em> (the exact path may vary by phone).</p>
+
+  <h2>5. Children</h2>
+  <p>Checkmash is not directed at children under 13, and we do not knowingly collect any data about them. If you believe a child has given us information, contact us and we will take care of it.</p>
+
+  <h2>6. Your rights</h2>
+  <p>Under the General Data Protection Regulation (GDPR), you can request access to your data, its correction or deletion, and object to its processing. Since we don't keep any data about you, requests about advertising data are handled by Google; we're happy to help if you write to us. You can also file a complaint with the Belgian <a href="https://www.dataprotectionauthority.be">Data Protection Authority</a> or the authority in your country.</p>
+
+  <h2>7. Changes</h2>
+  <p>If this policy changes, for example if we add in-game purchases, we will update this page and the date at the top.</p>
+
+  <h2>8. Contact</h2>
+  <p>Checkmash Games – <a href="mailto:guybrushthreepwoodsan@gmail.com">guybrushthreepwoodsan@gmail.com</a></p>
+</section>
+</div></main>
+<footer><div class="wrap">© 2026 Checkmash Games · guybrushthreepwoodsan@gmail.com</div></footer>
+<script>
+{
+const show=()=>{const l=location.hash==='#en'?'en':'fr';document.body.className=l;document.documentElement.lang=l;
+  document.title=l==='en'?'Checkmash – Privacy Policy':'Checkmash – Confidentialité';
+  for(const x of ['fr','en'])document.getElementById('l'+x).setAttribute('aria-current',x===l?'true':'false');};
+if(!location.hash&&!(navigator.language||'fr').toLowerCase().startsWith('fr'))document.body.className='en';
+addEventListener('hashchange',show);if(location.hash)show();else{const l=document.body.className;document.getElementById('lfr').setAttribute('aria-current',l==='fr');document.getElementById('len').setAttribute('aria-current',l==='en');}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test de mesure</title>
+<style>
+:root{color-scheme:light;--ink:#151515;--y:#ffd400;--line:#d6d6d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 system-ui,Roboto,sans-serif}
+main{max-width:560px;margin:auto;padding:0 18px 40px}
+header{background:var(--y);padding:28px 18px 0}
+header>div{max-width:524px;margin:auto}
+h1{font-size:36px;line-height:1.05;margin:0 0 8px}
+header p{margin:0 0 22px}
+.ruler{height:26px;background:repeating-linear-gradient(90deg,#151515 0 2px,transparent 2px 50px) 0 100%/100% 26px no-repeat,repeating-linear-gradient(90deg,#151515 0 1px,transparent 1px 10px) 0 100%/100% 12px no-repeat}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:52px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #1463ff;outline-offset:2px}
+button:disabled{opacity:.4}
+#go{width:100%;margin-top:22px;background:var(--ink);color:#fff;min-height:60px}
+#msg{margin:12px 0 0;font-weight:600}
+h2{font-size:22px;margin:32px 0 8px}
+ol{padding-left:22px;margin:0}li{margin-bottom:6px}
+.m{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 12px;align-items:end;border-top:1px solid var(--line);padding:14px 0}
+.m b{font-size:24px;display:block}
+.m small{font-size:14px;display:block}
+.m input{width:100%;height:48px;font-size:17px;border:1px solid #8a8a84;border-radius:10px;padding:0 10px}
+.m button{min-height:48px;padding:0 12px;background:#eeeeea;color:var(--ink);font-size:15px}
+.m p{grid-column:1/-1;margin:4px 0 0;font-weight:600}
+#ar{display:none}
+.on #ar{display:block;position:fixed;inset:0;color:#fff;background:transparent}
+.on header,.on main{display:none}
+body.on{background:transparent}
+#ar svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hint{position:absolute;top:44px;left:16px;right:16px;text-align:center}
+#hint span{display:inline-block;background:#151515d9;padding:10px 16px;border-radius:12px;font-weight:600}
+#bar{position:absolute;left:14px;right:14px;bottom:34px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;align-items:center}
+#bar button{background:#151515d9;color:#fff;padding:0 6px}
+#bar #add{background:var(--y);color:var(--ink);min-height:68px;font-size:19px}
+svg text{font:700 20px system-ui,Roboto,sans-serif;text-anchor:middle;fill:#fff;stroke:#151515;stroke-width:5px;paint-order:stroke}
+</style>
+</head>
+<body>
+<header><div><h1>Test de mesure</h1><p>Vise deux points avec l’appareil photo, puis compare avec ton mètre ruban.</p></div><div class="ruler"></div></header>
+<main>
+<button id="go" disabled>Vérification…</button>
+<p id="msg" role="status"></p>
+<h2>Mesures</h2>
+<div id="list"></div>
+<h2>Pour une mesure juste</h2>
+<ol>
+<li>Allume la lumière et balaie lentement la zone pendant 5 secondes.</li>
+<li>Reste à 1 ou 2 mètres de l’objet, et rapproche-toi de chaque point.</li>
+<li>Vise juste à l’intérieur du bord : à côté, l’app risque de mesurer le sol derrière.</li>
+<li>Pour chaque longueur, fais 3 mesures et note celle du mètre ruban.</li>
+</ol>
+</main>
+<div id="ar">
+<svg id="svg" aria-hidden="true"></svg>
+<div id="hint"><span id="ht"></span></div>
+<div id="bar"><button id="undo">Annuler</button><button id="add">Placer</button><button id="end">Terminer</button></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='mesure-test-1';
+let list=[];try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d))list=d}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch{}};
+const cm=m=>(m*100).toLocaleString('fr-BE',{minimumFractionDigits:1,maximumFractionDigits:1})+' cm';
+const num=s=>{const v=parseFloat(String(s).replace(',','.'));return v>0?v:null};
+const verdict=m=>{const r=num(m.real);if(!r)return'';const e=m.d*100-r;
+  return`Écart : ${e>0?'+':''}${e.toLocaleString('fr-BE',{maximumFractionDigits:1})} cm (${Math.abs(e/r*100).toLocaleString('fr-BE',{maximumFractionDigits:1})} %)`};
+function render(){
+  const L=$('list');L.textContent='';
+  if(!list.length){L.textContent='Aucune mesure pour l’instant.';return}
+  list.forEach((m,i)=>{
+    const r=document.createElement('div');r.className='m';
+    const a=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');
+    s.textContent='Mesure '+(i+1);b.textContent=cm(m.d);a.append(s,b);
+    const l=document.createElement('label'),t=document.createElement('small'),n=document.createElement('input');
+    t.textContent='Mètre ruban (cm)';n.inputMode='decimal';n.value=m.real||'';l.append(t,n);
+    const x=document.createElement('button');x.textContent='Effacer';x.onclick=()=>{list.splice(i,1);save();render()};
+    const p=document.createElement('p');p.textContent=verdict(m);
+    n.oninput=()=>{m.real=n.value;save();p.textContent=verdict(m)};
+    r.append(a,l,x,p);L.append(r)});
+}
+render();
+
+let session=null,gl,space,hits,pts=[],recent=[],aim=null;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+// La position visée est la médiane des dernières images, pour amortir les tremblements.
+const smooth=()=>[0,1,2].map(k=>med(recent.map(p=>p[k])));
+
+(async()=>{
+  let ok=false;try{ok=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar')}catch{}
+  $('go').disabled=!ok;$('go').textContent=ok?'Commencer à mesurer':'Réalité augmentée indisponible';
+  if(!ok)$('msg').textContent='Ouvre cette page dans Chrome, sur ton téléphone Android.';
+})();
+
+$('go').onclick=async()=>{
+  $('msg').textContent='';let s;
+  try{
+    s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test','dom-overlay'],domOverlay:{root:document.body}});
+    session=s;s.addEventListener('end',stop);
+    gl=document.createElement('canvas').getContext('webgl',{xrCompatible:true,alpha:true});
+    await gl.makeXRCompatible();
+    s.updateRenderState({baseLayer:new XRWebGLLayer(s,gl)});
+    space=await s.requestReferenceSpace('local');
+    const viewer=await s.requestReferenceSpace('viewer');
+    try{hits=await s.requestHitTestSource({space:viewer,entityTypes:['plane','point']})}
+    catch{hits=await s.requestHitTestSource({space:viewer})}
+    pts=[];recent=[];aim=null;document.body.classList.add('on');s.requestAnimationFrame(frame);
+  }catch(e){if(s)s.end().catch(()=>{});$('msg').textContent='Impossible de démarrer : '+(e.message||e.name)}
+};
+function stop(){session=null;hits=null;document.body.classList.remove('on');render()}
+$('end').onclick=()=>session&&session.end();
+$('add').onclick=()=>{
+  if(!aim)return;pts.push(aim.slice());
+  if(pts.length%2===0){list.push({d:dist(pts[pts.length-2],pts[pts.length-1]),real:''});save()}
+  if(navigator.vibrate)navigator.vibrate(30);
+};
+$('undo').onclick=()=>{if(!pts.length)return;if(pts.length%2===0){list.pop();save()}pts.pop()};
+
+function frame(t,f){
+  if(!session)return;session.requestAnimationFrame(frame);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,session.renderState.baseLayer.framebuffer);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const pose=f.getViewerPose(space);
+  const h=pose&&hits?f.getHitTestResults(hits)[0]:null,hp=h&&h.getPose(space);
+  if(hp){
+    const p=hp.transform.position,q=[p.x,p.y,p.z];
+    if(recent.length&&dist(q,recent[recent.length-1])>.04)recent=[];
+    recent.push(q);if(recent.length>10)recent.shift();aim=smooth();
+  }else{recent=[];aim=null}
+  $('add').disabled=!aim;$('undo').disabled=!pts.length;
+  $('ht').textContent=!pose?'Suivi perdu : bouge lentement':!aim?'Bouge lentement, je cherche une surface':
+    pts.length%2?'Vise le deuxième point':'Vise le premier point';
+  if(pose)draw(pose.views[0],hp);
+}
+function draw(v,hp){
+  const V=v.transform.inverse.matrix,P=v.projectionMatrix,W=innerWidth,H=innerHeight;
+  const cam=p=>[0,1,2].map(i=>V[i]*p[0]+V[4+i]*p[1]+V[8+i]*p[2]+V[12+i]);
+  const scr=c=>{const w=-c[2],x=P[0]*c[0]+P[8]*c[2],y=P[5]*c[1]+P[9]*c[2];return[(x/w+1)/2*W,(1-y/w)/2*H]};
+  const N=-.02;let o='';
+  const seg=(a,b,live)=>{
+    let A=cam(a),B=cam(b);if(A[2]>N&&B[2]>N)return;
+    const cut=(p,q)=>{const k=(N-p[2])/(q[2]-p[2]);return p.map((z,i)=>z+k*(q[i]-z))};
+    if(A[2]>N)A=cut(A,B);if(B[2]>N)B=cut(B,A);
+    const s=scr(A),e=scr(B);
+    o+=`<line x1="${s[0]}" y1="${s[1]}" x2="${e[0]}" y2="${e[1]}" stroke="#ffd400" stroke-width="4"${live?' stroke-dasharray="10 8"':''}/><text x="${(s[0]+e[0])/2}" y="${(s[1]+e[1])/2-14}">${cm(dist(a,b))}</text>`};
+  for(let i=0;i+1<pts.length;i+=2)seg(pts[i],pts[i+1]);
+  if(aim&&pts.length%2)seg(pts[pts.length-1],aim,true);
+  for(const p of pts){const c=cam(p);if(c[2]<N){const s=scr(c);o+=`<circle cx="${s[0]}" cy="${s[1]}" r="6" fill="#ffd400" stroke="#151515" stroke-width="2"/>`}}
+  if(aim&&hp){
+    const m=hp.transform.matrix,r=.04,ring=[];
+    for(let i=0;i<28;i++){const a=i/28*6.2832,x=Math.cos(a)*r,z=Math.sin(a)*r,c=cam([0,1,2].map(k=>aim[k]+m[k]*x+m[8+k]*z));if(c[2]<N)ring.push(scr(c).join())}
+    const c=cam(aim);if(c[2]<N){const s=scr(c);o+=`<polygon points="${ring.join(' ')}" fill="none" stroke="#fff" stroke-width="4"/><circle cx="${s[0]}" cy="${s[1]}" r="4" fill="#fff"/>`}
+  }
+  $('svg').innerHTML=o;
+}
+}
+</script>
+</body>
+</html>
